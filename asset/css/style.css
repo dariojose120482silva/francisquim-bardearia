@@ -311,7 +311,7 @@ select:focus-visible {
             rgba(22, 17, 13, 0.92) 0%,
             rgba(22, 17, 13, 0.75) 45%,
             rgba(22, 17, 13, 0.35) 100%),
-        url("/asset/img/hero-francisquim-dois.jpeg");
+        url("../img/hero-francisquim-dois.jpeg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -330,7 +330,7 @@ select:focus-visible {
                 rgba(22, 17, 13, 0.85) 0%,
                 rgba(22, 17, 13, 0.65) 60%,
                 rgba(22, 17, 13, 0.9) 100%),
-            url("/asset/img/hero-francisquim-dois.jpeg");
+            url("../img/hero-francisquim-dois.jpeg");
         background-position: center top;
     }
 }

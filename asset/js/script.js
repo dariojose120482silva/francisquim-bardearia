@@ -1,49 +1,46 @@
 (function () {
-    // WhatsApp
-    var base = "https://wa.me/5587981455884";
+    // ==========================================
+    // 1. WHATSAPP - MENSAGEM PRÉ-PRONTA
+    // ==========================================
+    const base = "https://api.whatsapp.com/send?phone=5587981455884";
+    const mensagemSimples = "Olá! Vim pelo site e gostaria de agendar um horário.";
+    const hello = `${base}&text=${encodeURIComponent(mensagemSimples)}`;
 
-    // 👇 MENSAGEM SIMPLES E DIRETA PARA O HEADER E BOTÃO FLUTUANTE
-    var hello = base + "?text=" + encodeURIComponent("Oi, gostaria de saber se você está disponível para cortar o cabelo.");
-
-    document.querySelectorAll("[data-wa]").forEach(function (a) {
+    document.querySelectorAll("[data-wa]").forEach(a => {
         a.href = hello;
     });
 
-    // ... (o restante do código do formulário continua exatamente igual, gerando a mensagem detalhada com nome, serviço, data e hora)
+    // ==========================================
+    // 2. FORMULÁRIO DE AGENDAMENTO
+    // ==========================================
+    const nome = document.getElementById("nome");
+    const serv = document.getElementById("serv");
+    const data = document.getElementById("data");
+    const hora = document.getElementById("hora");
+    const send = document.getElementById("send");
+    const err = document.getElementById("err");
 
-    // Formulário de agendamento
-    var nome = document.getElementById("nome"),
-        serv = document.getElementById("serv"),
-        data = document.getElementById("data"),
-        hora = document.getElementById("hora"),
-        send = document.getElementById("send"),
-        err = document.getElementById("err");
+    const hoje = new Date();
+    hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+    data.min = hoje.toISOString().slice(0, 10);
 
-    var t = new Date();
-    t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
-    data.min = t.toISOString().slice(0, 10);
+    const fmt = (d) => {
+        const [ano, mes, dia] = d.split("-");
+        return `${dia}/${mes}/${ano}`;
+    };
 
-    function fmt(d) {
-        var p = d.split("-");
-        return p[2] + "/" + p[1] + "/" + p[0];
-    }
+    const build = () => {
+        const msg = `Olá! Gostaria de agendar um horário.\n\nNome: ${nome.value.trim() || "—"}\nServiço: ${serv.value}\nData: ${data.value ? fmt(data.value) : "—"}\nHorário: ${hora.value}`;
+        send.href = `${base}&text=${encodeURIComponent(msg)}`;
+    };
 
-    function build() {
-        var msg = "Olá! Gostaria de agendar um horário.\n\n" +
-            "Nome: " + (nome.value.trim() || "—") + "\n" +
-            "Serviço: " + serv.value + "\n" +
-            "Data: " + (data.value ? fmt(data.value) : "—") + "\n" +
-            "Horário: " + hora.value;
-        send.href = base + "?text=" + encodeURIComponent(msg);
-    }
-
-    [nome, serv, data, hora].forEach(function (el) {
+    [nome, serv, data, hora].forEach(el => {
         el.addEventListener("input", build);
         el.addEventListener("change", build);
     });
     build();
 
-    send.addEventListener("click", function (e) {
+    send.addEventListener("click", (e) => {
         if (!nome.value.trim()) {
             e.preventDefault();
             err.textContent = "Digite seu nome para continuar.";
@@ -60,36 +57,28 @@
     });
 
     // ==========================================
-    // LÓGICA DO PIX (COPIAR CHAVE)
+    // 3. PIX - COPIAR CHAVE
     // ==========================================
     const btnCopiar = document.getElementById("copiar");
     const msgOk = document.getElementById("ok");
     const chavePix = document.getElementById("chave");
 
-    // Verifica se os elementos existem na página para evitar erros
     if (btnCopiar && msgOk && chavePix) {
-
         btnCopiar.addEventListener("click", async () => {
-            // Pega o texto da chave e remove espaços em branco invisíveis nas pontas
             const textoChave = chavePix.textContent.trim();
-
             try {
-                // Tenta copiar usando a API moderna do navegador
                 await navigator.clipboard.writeText(textoChave);
-
-                // Se der certo, mostra a mensagem (igual a sua original)
                 msgOk.textContent = "Chave copiada.";
-            } catch (err) {
-                // Se o navegador bloquear (ex: site sem HTTPS), mostra o erro
+            } catch {
                 msgOk.textContent = "Não foi possível copiar. Selecione e copie a chave acima.";
             }
         });
-
     }
-
-    // Menu hambúrguer
-    let menuToggle = document.getElementById('menu-toggle');
-    let mainNav = document.querySelector('nav[aria-label="Principal"]');
+        // ==========================================
+    // MENU HAMBÚRGUER
+    // ==========================================
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.querySelector('nav[aria-label="Principal"]');
 
     if (menuToggle && mainNav) {
         menuToggle.addEventListener('click', function () {
@@ -98,7 +87,7 @@
             document.body.style.overflow = mainNav.classList.contains('active') ? 'hidden' : '';
         });
 
-        mainNav.querySelectorAll('a').forEach(function (link) {
+        mainNav.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', function () {
                 menuToggle.classList.remove('active');
                 mainNav.classList.remove('active');
