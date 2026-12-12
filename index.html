@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Franciskim Barbearia · Salgueiro</title>
+
+
+    <!-- Fontes e Ícones -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@700;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/asset/css/style.css">
+</head>
+
+<body>
+
+    <header class="top">
+        <div class="wrap">
+            <a class="brand" href="#inicio">
+                <span class="logo-icon">
+                    <img src="/asset/img/logo-franciskim.png" alt="Logo Franciskim Barbearia" width="40" height="40">
+                </span>
+                <span class="brand-text">Franciskim<small>BARBEARIA</small></span>
+            </a>
+
+            <nav aria-label="Principal">
+                <a href="#precos">Preços</a>
+                <a href="#agendar">Agendar</a>
+                <a href="#pix">Pix</a>
+                <a href="#contato">Contato</a>
+            </nav>
+
+            <a class="btn wa" data-wa href="https://wa.me/5587981455884" target="_blank" rel="noopener">WhatsApp</a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <div class="pole"></div>
+    </header>
+
+    <main id="inicio">
+        <section class="hero">
+            <div class="wrap">
+                   <h1>Franciskim<span>BARBEARIAqualidade. Aqui o seu estilo é a nossa especialidade.</p>
+                <div class="hero-content">
+                     <div class="cta">
+                        <!--<a class="btn" href="#agendar">Agendar </span></h1>
+                    <p>Estilo, respeito e horário</a>-->
+                        <a class="btn line" href="#precos">Ver tabela de preços</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="precos">
+            <div class="wrap">
+                <h2>Tabela de preços</h2>
+                <p class="lead">Valores marcados com "máximo" podem ficar mais baixos conforme o serviço.</p>
+                <div class="prices">
+                    <div class="item">
+                        <div>
+                            <h3>Corte social</h3>
+                        </div><b>R$ 15</b>
+                    </div>
+                    <div class="item">
+                        <div>
+                            <h3>Degradê</h3>
+                        </div><b>R$ 20</b>
+                    </div>
+                    <div class="item">
+                        <div>
+                            <h3>Barba</h3><small>preço máximo</small>
+                        </div><b><i>R$</i>15</b>
+                    </div>
+                    <div class="item">
+                        <div>
+                            <h3>Degradê + barba</h3><small>preço máximo</small>
+                        </div><b><i>R$</i>30</b>
+                    </div>
+                    <div class="item">
+                        <div>
+                            <h3>Social + barba</h3><small>preço máximo</small>
+                        </div><b><i>R$</i>25</b>
+                    </div>
+                    <div class="item">
+                        <div>
+                            <h3>Pezinho</h3>
+                        </div><b>R$ 5</b>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de agendamento
+        <section id="agendar">
+            <div class="wrap">
+                <div class="book">
+                    <div>
+                        <h2>Agende seu horário</h2>
+                        <p>Escolha o serviço, o dia e a hora. Ao tocar no botão, o WhatsApp abre com a mensagem pronta.
+                            É só enviar e aguardar a confirmação.</p>
+                    </div>
+                    <form>
+                        <label>Seu nome<input id="nome" type="text" autocomplete="name"></label>
+                        <label>Serviço
+                            <select id="serv">
+                                <option>Corte social</option>
+                                <option>Degradê</option>
+                                <option>Barba</option>
+                                <option>Degradê + barba</option>
+                                <option>Social + barba</option>
+                                <option>Pezinho</option>
+                            </select>
+                        </label>
+                        <div class="row">
+                            <label>Data<input id="data" type="date"></label>
+                            <label>Horário
+                                <select id="hora">
+                                    <option>08:00</option>
+                                    <option>09:00</option>
+                                    <option>10:00</option>
+                                    <option>11:00</option>
+                                    <option>13:00</option>
+                                    <option>14:00</option>
+                                    <option>15:00</option>
+                                    <option>16:00</option>
+                                    <option>17:00</option>
+                                    <option>18:00</option>
+                                </select>
+                            </label>
+                        </div>
+                        <p class="err" id="err"></p>
+                        <a id="send" class="btn wa" data-wa href="#" target="_blank" rel="noopener">Enviar pedido pelo
+                            WhatsApp</a>
+                    </form>
+                </div>
+            </div>
+        </section>-->
+
+        <section id="pix">
+            <div class="wrap">
+                <div class="cols">
+                    <div class="card">
+                        <h2>Pague com Pix</h2>
+                        <p>Use a chave abaixo no app do seu banco.</p>
+                        <div class="key">
+                            <code id="chave">87981455884</code>
+                            <button class="btn" id="copiar" type="button">Copiar chave</button>
+                        </div>
+                        <p class="ok" id="ok"></p>
+                    </div>
+                    <div class="card">
+                        <h2>Onde estamos</h2>
+                        <p>Umãs, Salgueiro (PE).</p>
+                        <a class="btn"
+                            href="https://www.google.com/maps/search/?api=1&query=Franciskim+Barbearia+Um%C3%A3s+Salgueiro+PE"
+                            target="_blank" rel="noopener">Abrir no mapa</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contato">
+        <div class="wrap">
+            <div class="footer-brand">
+                <a href="#inicio" class="brand">Franciskim<small>BARBEARIA</small></a>
+                <p class="footer-tagline">Estilo, respeito e qualidade.</p>
+            </div>
+
+            <div class="fgrid">
+                <div class="footer-col">
+                    <h3>Localização</h3>
+                    <p>Umãs, Salgueiro (PE)</p>
+                    <a class="btn line"
+                        href="https://www.google.com/maps/search/?api=1&query=Franciskim+Barbearia+Um%C3%A3s+Salgueiro+PE"
+                        target="_blank" rel="noopener">Abrir no mapa</a>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Menu</h3>
+                    <nav class="menu-footer">
+                        <a href="#precos">Preços</a>
+                        <a href="#agendar">Agendar</a>
+                        <a href="#pix">Pix</a>
+                        <a href="#contato">Contato</a>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="social-links">
+                <a class="social-insta" href="https://www.instagram.com/franciskim__"><i
+                        class="fab fa-instagram"></i></a>
+                <a class="social-whatsapp" href="https://wa.me/5587981455884"><i class="fab fa-whatsapp"></i></a>
+
+            </div>
+
+            <div class="copy">
+                © Franciskim Barbearia. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <a class="btn wa float" data-wa href="https://wa.me/5587981455884" target="_blank" rel="noopener">WhatsApp</a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
