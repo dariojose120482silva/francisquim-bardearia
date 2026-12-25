@@ -358,11 +358,13 @@ select:focus-visible {
     gap: .75rem;
     flex-wrap: wrap;
 }
- @media (max-width: 819px) {
+
+@media (max-width: 819px) {
     .hero {
         padding: 4rem 1.25rem;
         min-height: 75vh;
-        background: transparent; /* ← MUDOU: era var(--dark) */
+        background: transparent;
+        /* ← MUDOU: era var(--dark) */
         color: var(--dark-ink);
         position: relative;
         overflow: hidden;
@@ -377,7 +379,8 @@ select:focus-visible {
         background-size: 110%;
         background-position: 75% 30%;
         background-repeat: no-repeat;
-        filter: blur(0.44px) brightness(0.80); /* ← MUDOU: era 0.5, agora 0.75 (mais claro) */
+        filter: blur(0.44px) brightness(0.80);
+        /* ← MUDOU: era 0.5, agora 0.75 (mais claro) */
         z-index: -1;
     }
 
@@ -385,12 +388,14 @@ select:focus-visible {
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(
-            to bottom,
-            rgba(22, 17, 13, 0.30) 0%,   /* ← MUDOU: era 0.40 */
-            rgba(22, 17, 13, 0.50) 50%,  /* ← MUDOU: era 0.65 */
-            rgba(22, 17, 13, 0.75) 100%  /* ← MUDOU: era 0.90 */
-        );
+        background: linear-gradient(to bottom,
+                rgba(22, 17, 13, 0.30) 0%,
+                /* ← MUDOU: era 0.40 */
+                rgba(22, 17, 13, 0.50) 50%,
+                /* ← MUDOU: era 0.65 */
+                rgba(22, 17, 13, 0.75) 100%
+                /* ← MUDOU: era 0.90 */
+            );
         z-index: -1;
     }
 
@@ -433,7 +438,7 @@ select:focus-visible {
 
 }
 
-   
+
 
 
 
@@ -574,6 +579,41 @@ select {
 @media (min-width: 820px) {
     .cols {
         grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ========== QR CODE DO PIX ========== */
+.qr-box {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px dashed var(--line);
+    text-align: center;
+  
+}
+
+.qr-label {
+    font: 700 .85rem var(--sans);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    margin: 0 0 1rem;
+}
+
+.qr-img {
+    display: block;
+    margin: 0 auto;
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 1rem;
+  
+    cursor: pointer;
+}
+
+
+
+@media (max-width: 480px) {
+    .qr-img {
+        width: 180px;
     }
 }
 
@@ -766,18 +806,22 @@ footer {
     bottom: 1rem;
     width: 50px;
     height: 50px;
-    border-radius: 50%; /* 50% faz o círculo perfeito */
+    border-radius: 50%;
+    /* 50% faz o círculo perfeito */
     box-shadow: 0 6px 10px rgba(0, 0, 0, .4);
     z-index: 100;
-    display: flex; /* ← MUDOU: era block */
+    display: flex;
+    /* ← MUDOU: era block */
     align-items: center;
     justify-content: center;
-    padding: 0; /* ← ADICIONADO: remove o padding do .btn */
+    padding: 0;
+    /* ← ADICIONADO: remove o padding do .btn */
 }
 
 .float i {
     font-size: 1.6rem;
-    color: #fff; /* ← ADICIONADO: garante que o ícone fique branco */
+    color: #fff;
+    /* ← ADICIONADO: garante que o ícone fique branco */
 }
 
 @media (prefers-reduced-motion: reduce) {
