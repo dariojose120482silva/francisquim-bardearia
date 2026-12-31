@@ -504,6 +504,42 @@ h2 {
 }
 
 /* ========== AGENDAR ========== */
+
+#agendar {
+    display: none;
+}
+
+/* ✅ CERTO - escondido por padrão, aparece quando clicado */
+#agendar {
+    display: none;
+}
+
+#agendar:target {
+    display: block;
+    animation: fadeIn .4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fechar-agendar {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 1.5rem;
+    color: var(--dark-gold);
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.fechar-agendar:hover {
+    color: var(--dark-ink);
+}
+
 .book {
     background: var(--dark);
     color: var(--dark-ink);
@@ -511,6 +547,14 @@ h2 {
     padding: 1.5rem;
     display: grid;
     gap: 2rem;
+}
+
+.aviso-agendamento {
+    color: var(--dark-gold);
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    text-align: center;
+    font-style: italic;
 }
 
 @media (min-width: 820px) {
